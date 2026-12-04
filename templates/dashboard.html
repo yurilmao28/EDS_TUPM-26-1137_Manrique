@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | GPS Analytics{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">USER DASHBOARD</span>
+        <h1>Welcome, {{ username }}!</h1>
+        <p>
+            Your central access point for GPS drift analysis and
+            data visualizations.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="feature-icon">01</div>
+                <h3>Dataset Analysis</h3>
+                <p>
+                    Review statistical results and GPS data summaries.
+                </p>
+                <a href="{{ url_for('analysis') }}" class="text-link">
+                    View Analysis →
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="feature-icon">02</div>
+                <h3>Static Graphs</h3>
+                <p>
+                    Explore GPS coordinates, position changes,
+                    geographic tracks, and wind comparisons.
+                </p>
+                <a href="{{ url_for('analysis') }}" class="text-link">
+                    Explore Graphs →
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="feature-icon">03</div>
+                <h3>Interactive Animations</h3>
+                <p>
+                    Observe GPS trajectory and position changes
+                    through playable animations.
+                </p>
+                <a href="{{ url_for('analysis') }}" class="text-link">
+                    View Animations →
+                </a>
+            </div>
+
+        </div>
+
+        <div class="dashboard-note">
+            <h3>About This Project</h3>
+            <p>
+                This system analyzes GPS drift anomalies using
+                the AMOVFLY UAV dataset, statistical methods,
+                and data visualization.
+            </p>
+            <a href="{{ url_for('about') }}" class="text-link">
+                Read the Methodology →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

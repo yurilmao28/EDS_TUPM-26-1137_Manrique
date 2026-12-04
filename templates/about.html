@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block title %}About | GPS Analytics{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">ABOUT THE PROJECT</span>
+        <h1>GPS Drift Anomaly Analysis</h1>
+        <p>
+            Autonomous Systems and Robotics — Concept 03:
+            GPS Drift Anomalies.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container about-content">
+
+        <div class="about-block">
+            <h2>Project Overview</h2>
+            <p>
+                This project focuses on analyzing GPS positioning
+                behavior in an unmanned aerial vehicle (UAV) dataset.
+                It uses statistical analysis and visualization to
+                examine position changes and identify potential
+                anomalies in recorded GPS data.
+            </p>
+        </div>
+
+        <div class="about-block">
+            <h2>Dataset</h2>
+            <p>
+                The project uses the AMOVFLY dataset, specifically
+                the file UavY_P200A20VarS4_2.csv. The dataset contains
+                GPS coordinates, geographic coordinates, environmental
+                measurements, and other recorded flight information.
+            </p>
+        </div>
+
+        <div class="about-block">
+            <h2>Methodology</h2>
+
+            <div class="method-list">
+                <div class="method-item">
+                    <span>01</span>
+                    <div>
+                        <h3>Data Preparation</h3>
+                        <p>
+                            Load the CSV dataset, validate required
+                            columns, convert numeric values, and
+                            prepare records for analysis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="method-item">
+                    <span>02</span>
+                    <div>
+                        <h3>Descriptive Statistics</h3>
+                        <p>
+                            Calculate statistical measures such as
+                            mean, median, standard deviation, variance,
+                            range, and interquartile range.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="method-item">
+                    <span>03</span>
+                    <div>
+                        <h3>Anomaly Detection</h3>
+                        <p>
+                            Apply the Interquartile Range (IQR) method
+                            to flag unusually large consecutive
+                            GPS position changes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="method-item">
+                    <span>04</span>
+                    <div>
+                        <h3>Correlation Analysis</h3>
+                        <p>
+                            Examine relationships between GPS
+                            measurements and selected environmental
+                            and battery variables.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="method-item">
+                    <span>05</span>
+                    <div>
+                        <h3>Visualization</h3>
+                        <p>
+                            Present statistical graphs and interactive
+                            animations to help interpret the results.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-block">
+            <h2>Technologies Used</h2>
+
+            <div class="technology-list">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>Pandas</span>
+                <span>Plotly</span>
+                <span>Matplotlib</span>
+                <span>SQLite</span>
+                <span>HTML</span>
+                <span>CSS</span>
+            </div>
+        </div>
+
+        <div class="about-note">
+            <strong>Research Note:</strong>
+            Statistical outliers are treated as potential anomalies.
+            They do not automatically confirm GPS drift or prove
+            the cause of an irregularity.
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

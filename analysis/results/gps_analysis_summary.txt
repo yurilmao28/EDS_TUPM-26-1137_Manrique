@@ -1,0 +1,124 @@
+GPS DRIFT ANOMALY ANALYSIS
+============================================================
+
+Dataset: UavY_P200A20VarS4_2.csv
+Original records: 3359
+Valid records: 3359
+Removed records: 0
+
+TARGET COORDINATE VALIDATION
+Available: 2832
+Unavailable: 527
+
+GPS STATISTICS
+             gps_x        gps_y        gps_z
+count  3359.000000  3359.000000  3359.000000
+mean     -2.237812    16.300519    15.389740
+std      10.017281     6.963045     7.686316
+min     -18.773212     0.903722    -0.798635
+25%     -10.486317    12.604091    19.259005
+50%      -2.395660    13.981866    19.333193
+75%       7.248218    23.787194    19.368705
+max      14.158321    25.774626    19.521315
+
+COMPLETE STATISTICAL ANALYSIS
+
+GPS_X
+count: 3359.000000
+mean: -2.237812
+median: -2.395660
+std: 10.017281
+variance: 100.345909
+skewness: 0.005726
+minimum: -18.773212
+maximum: 14.158321
+range: 32.931534
+Q1: -10.486317
+Q3: 7.248218
+IQR: 17.734535
+
+GPS_Y
+count: 3359.000000
+mean: 16.300519
+median: 13.981866
+std: 6.963045
+variance: 48.483991
+skewness: -0.400342
+minimum: 0.903722
+maximum: 25.774626
+range: 24.870904
+Q1: 12.604091
+Q3: 23.787194
+IQR: 11.183103
+
+GPS_Z
+count: 3359.000000
+mean: 15.389740
+median: 19.333193
+std: 7.686316
+variance: 59.079450
+skewness: -1.478653
+minimum: -0.798635
+maximum: 19.521315
+range: 20.319949
+Q1: 19.259005
+Q3: 19.368705
+IQR: 0.109700
+
+POSITION_CHANGE
+count: 3358.000000
+mean: 0.497119
+median: 0.575984
+std: 0.322090
+variance: 0.103742
+skewness: 1.911044
+minimum: 0.001538
+maximum: 6.557767
+range: 6.556229
+Q1: 0.250173
+Q3: 0.774077
+IQR: 0.523904
+
+POSITION_CHANGE_RATE
+count: 3358.000000
+mean: 2.454758
+median: 2.859087
+std: 1.476080
+variance: 2.178812
+skewness: -0.448619
+minimum: 0.007689
+maximum: 5.066918
+range: 5.059229
+Q1: 1.232390
+Q3: 3.856924
+IQR: 2.624534
+
+
+POSITION CHANGE OUTLIER ANALYSIS
+Q1: 0.250173
+Q3: 0.774077
+IQR: 0.523904
+Upper limit: 1.559934
+Potential anomalies: 9
+
+
+CORRELATION MATRIX
+                       gps_x   gps_y   gps_z  wind_speed  wind_angle  air_pressure  battery_voltage  battery_current  position_change  position_change_rate
+gps_x                 1.0000 -0.0236  0.0557      0.1661     -0.0615       -0.0511           0.0359           0.0493           0.0094                0.0226
+gps_y                -0.0236  1.0000  0.6519      0.2551     -0.3253       -0.6545          -0.4191           0.5568           0.4761                0.5322
+gps_z                 0.0557  0.6519  1.0000      0.0285     -0.0944       -0.9996          -0.3095           0.8836           0.7217                0.7836
+wind_speed            0.1661  0.2551  0.0285      1.0000     -0.2453       -0.0292          -0.5794           0.0266           0.0314                0.0679
+wind_angle           -0.0615 -0.3253 -0.0944     -0.2453      1.0000        0.0953           0.2038          -0.0819          -0.0545               -0.0689
+air_pressure         -0.0511 -0.6545 -0.9996     -0.0292      0.0953        1.0000           0.3125          -0.8819          -0.7259               -0.7882
+battery_voltage       0.0359 -0.4191 -0.3095     -0.5794      0.2038        0.3125           1.0000          -0.4011          -0.1683               -0.2155
+battery_current       0.0493  0.5568  0.8836      0.0266     -0.0819       -0.8819          -0.4011           1.0000           0.5971                0.6457
+position_change       0.0094  0.4761  0.7217      0.0314     -0.0545       -0.7259          -0.1683           0.5971           1.0000                0.9184
+position_change_rate  0.0226  0.5322  0.7836      0.0679     -0.0689       -0.7882          -0.2155           0.6457           0.9184                1.0000
+
+WIND GROUP COMPARISON
+            record_count  mean_change  median_change  std_change  mean_wind_speed
+wind_group                                                                       
+High Wind           1640     2.486596       2.936387    1.475122         6.392988
+Low Wind            1718     2.424365       2.791854    1.476783         2.105177
+
+NOTE: Statistical outliers are not automatically confirmed GPS drift anomalies.

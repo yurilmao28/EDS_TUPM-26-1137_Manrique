@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}GPS Drift Analysis System{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="{{ url_for('index') }}" class="logo">
+                GPS<span>ANALYTICS</span>
+            </a>
+
+            <nav>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('about') }}">About</a>
+
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('analysis') }}">Analysis</a>
+                    <a href="{{ url_for('signout') }}" class="nav-button">
+                        Sign Out
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('signin') }}">Sign In</a>
+                    <a href="{{ url_for('signup') }}" class="nav-button">
+                        Get Started
+                    </a>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="main-content">
+
+        <div class="container">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+        </div>
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>
+                GPS Drift Anomaly Analysis System
+                <br>
+                Engineering Data Analytics Project
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
